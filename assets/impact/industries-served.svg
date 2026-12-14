@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="roseGrad3" x1="24" y1="24" x2="136" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B3624F"/>
+      <stop offset="100%" stop-color="#7D3F31"/>
+    </linearGradient>
+    <linearGradient id="softRose3" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF3F1"/>
+      <stop offset="100%" stop-color="#F2DFDA"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft Emblem Backing -->
+  <rect x="16" y="16" width="128" height="128" rx="34" fill="url(#softRose3)" stroke="#9A5848" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Global Network Circle -->
+  <circle cx="80" cy="80" r="36" fill="#FFFFFF" stroke="#181410" stroke-width="3.5"/>
+  <ellipse cx="80" cy="80" rx="16" ry="36" stroke="url(#roseGrad3)" stroke-width="3"/>
+  <path d="M44 80H116" stroke="#181410" stroke-width="3"/>
+  <path d="M51 62H109" stroke="url(#roseGrad3)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M51 98H109" stroke="url(#roseGrad3)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Orbiting Industry Sector Nodes -->
+  <circle cx="80" cy="36" r="8" fill="url(#roseGrad3)" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="120" cy="96" r="8" fill="#C29438" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="40" cy="96" r="8" fill="#181410" stroke="#FFFFFF" stroke-width="3"/>
+</svg>
