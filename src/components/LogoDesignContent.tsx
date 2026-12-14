@@ -429,8 +429,50 @@ function ProcessJourneySection({ onBookCall }: { onBookCall: () => void }) {
   const goNext = () => setActiveStep((s) => Math.min(total - 1, s + 1));
 
   return (
-    <section className="py-16 sm:py-22 bg-[#fbfaf6] border-b border-[#e6dfd3] overflow-hidden">
-      <div className="max-w-[1260px] mx-auto px-5 sm:px-9 space-y-10">
+    <section className="py-12 md:py-22 bg-[#fbfaf6] border-b border-[#e6dfd3] overflow-hidden">
+      {/* ── MOBILE (< md): Normal Static Process List (No Heavy Animation) ── */}
+      <div className="md:hidden px-5 space-y-6">
+        <div className="space-y-1 text-center">
+          <h2 className="text-[26px] font-extrabold text-[#181410] leading-[1.12] tracking-[-0.025em]">
+            Our logo design process
+          </h2>
+          <p className="text-base font-bold text-[#5e5245]/70 leading-tight">
+            (8 simple steps • 10–14 working days)
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {LOGO_PROCESS_STEPS.map((st, idx) => {
+            const Icon = PROCESS_STEP_ICONS[idx % PROCESS_STEP_ICONS.length];
+            return (
+              <div
+                key={`mob-step-${st.step}`}
+                className="rounded-2xl bg-white border border-[#e6dfd3] p-4 shadow-[0_8px_22px_-14px_rgba(36,24,15,0.1)] space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#fbfaf6] border border-[#e6dfd3] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-[#181410]" />
+                    </div>
+                    <h3 className="text-[15px] font-extrabold text-[#181410] leading-snug">
+                      {st.step}. {st.title}
+                    </h3>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-bold text-[#c29438] bg-[#fdfaf3] border border-[#e6dfd3] px-2.5 py-0.5 rounded-full">
+                    {st.time}
+                  </span>
+                </div>
+                <p className="text-xs text-[#5e5245] leading-relaxed">
+                  {st.detail}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── DESKTOP / TABLET (md+): Original Animated Process Deck ── */}
+      <div className="hidden md:block max-w-[1260px] mx-auto px-5 sm:px-9 space-y-10">
         {/* Top Header: Title + Subtitle Left, Circular Prev/Next Arrows Right */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-1">
@@ -713,7 +755,7 @@ export default function LogoDesignContent() {
                 {LOGO_HERO.subline}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => scrollToForm()}
@@ -846,12 +888,12 @@ export default function LogoDesignContent() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col md:flex-row md:items-center justify-between gap-6"
+            className="flex flex-col md:flex-row items-center text-center md:text-left justify-between gap-6"
           >
             <p className="text-base sm:text-lg font-extrabold text-[#181410]">
               40+ brands trust White Ink for logo design
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 w-full md:w-auto">
               {LOGO_TRUST_STATS.map((st, idx) => (
                 <motion.div
                   key={st.label}
@@ -859,6 +901,7 @@ export default function LogoDesignContent() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.45, delay: 0.1 + idx * 0.08 }}
+                  className="text-center md:text-left"
                 >
                   <p className="text-2xl sm:text-3xl font-extrabold text-[#181410] tabular-nums">
                     <TrustCounter value={st.value} />
@@ -1386,7 +1429,7 @@ export default function LogoDesignContent() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
                     <button
                       type="submit"
                       className="px-7 py-3.5 rounded-full bg-[#24180f] hover:bg-[#160e08] text-white text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"

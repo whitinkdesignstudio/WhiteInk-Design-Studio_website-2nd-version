@@ -19,7 +19,7 @@ export default function FaqSection({
   faqs?: FaqItem[];
   heading?: string;
 }) {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
 
   // Number of visible messages (each FAQ = 2 steps: 1 question left, 1 answer right)
@@ -66,9 +66,60 @@ export default function FaqSection({
   return (
     <section
       id="faq"
-      ref={sectionRef}
-      className="relative h-[340vh] bg-[#fbfaf6] border-b border-[#e6dfd3]"
+      className="relative bg-[#fbfaf6] border-b border-[#e6dfd3]"
     >
+      {/* ── MOBILE (< md): Normal Static Heading & FAQ List (No Heading/Scroll Animation) ── */}
+      <div className="md:hidden px-5 py-14 space-y-7">
+        <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#181410] text-center">
+          {heading ? heading : "Questions clients ask us"}
+        </h2>
+
+        <div className="space-y-4">
+          {faqs.map((item, idx) => (
+            <div
+              key={`mob-faq-${item.question}`}
+              className="rounded-2xl bg-white border border-[#e6dfd3] p-4 shadow-[0_8px_22px_-14px_rgba(36,24,15,0.1)] space-y-2"
+            >
+              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#c29438]">
+                Question 0{idx + 1}
+              </span>
+              <h3 className="text-sm font-extrabold text-[#181410] leading-snug">
+                {item.question}
+              </h3>
+              <p className="text-xs text-[#5e5245] leading-relaxed">
+                {item.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#fdfaf3] border border-[#e6dfd3] hover:border-[#c29438] pl-2 pr-5 py-1.5 text-xs font-extrabold text-[#181410] transition-colors shadow-xs"
+          >
+            <span className="w-7 h-7 rounded-full bg-[#24180f] text-[#c29438] flex items-center justify-center">
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+            Talk to our team
+          </Link>
+
+          <a
+            href={`https://wa.me/${SITE_META.indiaPhoneRaw}?text=${encodeURIComponent(
+              "Hi White Ink! I have a question about starting a project."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#24180f] hover:bg-[#160e08] px-4 py-2 text-xs font-bold text-white transition-colors"
+          >
+            <MessageCircle className="w-3.5 h-3.5 text-[#c29438]" />
+            WhatsApp us
+          </a>
+        </div>
+      </div>
+
+      {/* ── DESKTOP / TABLET (md+): Original Scroll-Driven WhatsApp Thread ── */}
+      <div ref={sectionRef} className="hidden md:block relative h-[340vh]">
       <div className="sticky top-0 h-[100svh] w-full flex flex-col pt-20 sm:pt-24 pb-6 overflow-hidden">
         <div className="max-w-[820px] w-full mx-auto px-5 sm:px-8 flex flex-col flex-1 min-h-0">
           {/* Heading: Smoothly floats from center -> top -> clears upward as chat grows */}
@@ -200,6 +251,7 @@ export default function FaqSection({
             </AnimatePresence>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

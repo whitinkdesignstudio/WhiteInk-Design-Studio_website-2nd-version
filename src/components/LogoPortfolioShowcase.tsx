@@ -512,8 +512,64 @@ export default function LogoPortfolioShowcase({
   return (
     <section
       ref={trackRef}
-      className="relative h-[440vh] bg-[#fbfaf6] border-b border-[#e6dfd3]"
+      className="relative bg-[#fbfaf6] border-b border-[#e6dfd3]"
     >
+      {/* ── MOBILE (< md): Normal Static Portfolio Grid (No 3D/Scroll Animation) ── */}
+      <div className="md:hidden px-5 py-14 space-y-7">
+        <div className="text-center space-y-2">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#c29438]">
+            Recent work
+          </span>
+          <h2 className="text-[28px] font-extrabold text-[#181410] leading-[1.1] tracking-[-0.025em]">
+            {heading}
+          </h2>
+          <p className="text-xs font-medium text-[#5e5245]">
+            A Curated Selection of{" "}
+            <span className="italic font-serif text-[#c29438] font-semibold">
+              Brand &amp; Logo Identities
+            </span>
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5">
+          {PORTFOLIO_ITEMS.slice(0, GRID_COUNT).map((item, idx) => (
+            <div
+              key={`mob-work-${item.title}`}
+              onClick={() => setLightboxItem(item)}
+              className="cursor-pointer space-y-2"
+            >
+              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-white border border-[#e6dfd3]">
+                <Image
+                  src={item.image}
+                  alt={`logo design-${item.title}-white-ink`}
+                  fill
+                  className="object-cover"
+                />
+                <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 backdrop-blur-md border border-white/60 text-[10px] font-bold text-[#181410]">
+                  {String(idx + 1).padStart(2, "0")} &nbsp;{item.category}
+                </span>
+              </div>
+              <div className="flex items-center justify-between px-0.5">
+                <div>
+                  <h4 className="text-sm font-extrabold text-[#181410]">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs text-[#5e5245]">
+                    {item.category}, {item.year}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#c29438]">
+                  Inspect
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── DESKTOP / TABLET (md+): Original 3D Sphere & Sticky Showcase ── */}
+      <div className="hidden md:block relative h-[440vh]">
       {/* Full-Viewport Sticky Stage */}
       <div
         ref={stageRef}
@@ -695,6 +751,7 @@ export default function LogoPortfolioShowcase({
             ))}
           </div>
         </div>
+      </div>
       </div>
 
       {/* Lightbox Modal */}

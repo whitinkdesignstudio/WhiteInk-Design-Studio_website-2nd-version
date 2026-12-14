@@ -71,6 +71,64 @@ export default function AboutStorySection() {
       id="story"
       className="relative bg-[#fbfaf6] border-b border-[#e6dfd3] overflow-clip"
     >
+      {/* ── MOBILE (< md): Clean Direct Header + Left Vertical Journey Line ── */}
+      <div className="md:hidden px-5 py-14 space-y-9">
+        <div className="space-y-2.5">
+          <span className="block text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#c29438]">
+            White Ink Design Studio
+          </span>
+          <h2 className="text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] text-[#181410]">
+            Our Story
+          </h2>
+          <p className="text-lg font-extrabold leading-[1.2] tracking-[-0.02em] text-[#181410] pt-1">
+            From Fragmented Vendors{" "}
+            <span className="text-[#c29438]">to One Creative Studio</span>
+          </p>
+        </div>
+
+        {/* Left Vertical Journey Line + Right Milestone Content */}
+        <div className="relative pl-8 space-y-8">
+          {/* Continuous Vertical Gold-Tinted Track */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#c29438] via-[#c29438]/70 to-[#e6dfd3] rounded-full"
+          />
+
+          {STORY_MILESTONES.map((chapter, idx) => (
+            <motion.div
+              key={chapter.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              {/* Journey Node Dot on Left Line */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-8 top-1.5 w-[24px] h-[24px] rounded-full bg-[#fbfaf6] border-2 border-[#c29438] flex items-center justify-center shadow-[0_0_12px_rgba(194,148,56,0.3)]"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#c29438]" />
+              </span>
+
+              <div className="rounded-2xl bg-white/75 border border-[#e6dfd3] p-4 shadow-[0_8px_24px_-12px_rgba(36,24,15,0.08)] space-y-2">
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#c29438]">
+                  0{idx + 1}
+                </span>
+                <h3 className="text-xl font-extrabold leading-[1.2] tracking-[-0.02em] text-[#181410]">
+                  {chapter.title}
+                </h3>
+                <p className="text-[14px] leading-relaxed font-medium text-[#5e5245]">
+                  {chapter.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── DESKTOP / TABLET (md+): Original Scroll-Drawn SVG Path + Editorial Reveal ── */}
+      <div className="hidden md:block">
       {/* PART 1: "Our Story" Zooms Out -> "From Fragmented Vendors" Appears Centered & Floats to Top */}
       <div ref={zoomRef} className="relative h-[220vh]">
         <div className="sticky top-0 h-[100svh] flex items-center justify-center overflow-hidden bg-[#fbfaf6]">
@@ -208,6 +266,7 @@ export default function AboutStorySection() {
             ))}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

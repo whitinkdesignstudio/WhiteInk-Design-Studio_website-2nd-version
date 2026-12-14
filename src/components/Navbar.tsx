@@ -27,6 +27,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -210,29 +211,108 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="lg:hidden mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#e6dfd3] p-5 space-y-2.5 text-[#181410] shadow-2xl pointer-events-auto"
+            className="lg:hidden mt-2 max-h-[78svh] overflow-y-auto rounded-3xl bg-white/95 backdrop-blur-md border border-[#e6dfd3] p-5 space-y-2 text-[#181410] shadow-2xl pointer-events-auto"
           >
             {[
               { label: "Home", href: "/" },
               { label: "Work", href: "/work" },
-              { label: "Services", href: "/services" },
+              { label: "Services", href: "/services", hasSubmenu: true },
               { label: "About", href: "/about" },
               { label: "Free Audit", href: "/free-audit" },
               { label: "Contact", href: "/contact" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-4 py-2.5 rounded-full text-sm font-bold ${
-                  isActive(item.href)
-                    ? "bg-[#fbf5e6] text-[#181410] border border-[#d8c18e]"
-                    : "text-[#5e5245] hover:bg-[#fbfaf6] hover:text-[#181410]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            ].map((item) => {
+              if (item.hasSubmenu) {
+                return (
+                  <div key={item.href} className="space-y-1.5">
+                    <div
+                      className={`flex items-center justify-between rounded-full ${
+                        isActive(item.href)
+                          ? "bg-[#fbf5e6] text-[#181410] border border-[#d8c18e]"
+                          : "text-[#5e5245] hover:bg-[#fbfaf6] hover:text-[#181410]"
+                      }`}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex-1 px-4 py-2.5 text-sm font-bold"
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileServicesOpen((v) => !v)}
+                        aria-label="Toggle Services Submenu"
+                        className="px-4 py-2.5 text-[#181410] cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            mobileServicesOpen ? "rotate-180 text-[#c29438]" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {mobileServicesOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden pl-3 pr-1 space-y-3 pt-1 pb-2"
+                        >
+                          {SERVICE_GROUPS.map((group) => (
+                            <div
+                              key={`mob-${group.id}`}
+                              className="rounded-2xl bg-[#fbfaf6] border border-[#e6dfd3] p-3 space-y-1.5"
+                            >
+                              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#c29438]">
+                                {group.title}
+                              </p>
+                              <ul className="space-y-1">
+                                {group.services.map((svc) => (
+                                  <li key={`mob-${svc.href}`}>
+                                    <Link
+                                      href={svc.href}
+                                      onClick={() => {
+                                        setMobileServicesOpen(false);
+                                        setMobileOpen(false);
+                                      }}
+                                      className={`block py-1 text-[13px] font-semibold transition-colors ${
+                                        isActive(svc.href)
+                                          ? "text-[#c29438] font-bold"
+                                          : "text-[#181410] hover:text-[#c29438]"
+                                      }`}
+                                    >
+                                      {svc.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block px-4 py-2.5 rounded-full text-sm font-bold ${
+                    isActive(item.href)
+                      ? "bg-[#fbf5e6] text-[#181410] border border-[#d8c18e]"
+                      : "text-[#5e5245] hover:bg-[#fbfaf6] hover:text-[#181410]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </motion.div>
         )}
       </AnimatePresence>

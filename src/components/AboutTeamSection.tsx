@@ -13,7 +13,7 @@ export default function AboutTeamSection() {
     <section
       id="team"
       style={{ backgroundColor: active.bgTint }}
-      className="relative w-full h-[100svh] min-h-[680px] border-b border-[#e6dfd3] overflow-hidden transition-colors duration-700 select-none"
+      className="relative w-full md:h-[100svh] md:min-h-[680px] border-b border-[#e6dfd3] overflow-hidden transition-colors duration-700 select-none"
     >
       {/* Subtle Top-Right Warm Sunlight Glow */}
       <div
@@ -24,6 +24,91 @@ export default function AboutTeamSection() {
         }}
       />
 
+      {/* ── MOBILE (< md): Heading + Portrait + Right Vertical Avatars, Bio at Bottom ── */}
+      <div className="md:hidden relative z-10 px-4 pt-20 pb-6 flex flex-col gap-3">
+        <h2 className="text-[24px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#181410]">
+          White Ink is the people behind the work
+        </h2>
+
+        {/* Stage: Portrait + Right Vertical Avatar Strip */}
+        <div className="relative h-[356px] w-full flex items-end justify-between gap-2">
+          {/* Portrait (Full-Height Uncropped, Zero Overlap) */}
+          <div className="relative flex-1 h-full pointer-events-none">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`mob-${active.image}`}
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.99 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full h-full"
+              >
+                <Image
+                  src={active.image}
+                  alt={`${active.name} – ${active.role}`}
+                  fill
+                  className="object-contain object-bottom"
+                  priority
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Right Vertical Circular Avatar Selector Strip */}
+          <div className="shrink-0 self-center max-h-[352px] overflow-y-auto flex flex-col items-center gap-1 py-1.5 px-1.5 rounded-full bg-[#fbfaf6]/75 backdrop-blur-md border border-[#e6dfd3]/85 shadow-[0_12px_32px_-12px_rgba(36,24,15,0.18)]">
+            {TEAM_MEMBERS.map((member, idx) => {
+              const isSelected = idx === activeIdx;
+              return (
+                <button
+                  key={`mob-av-${member.image}`}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  aria-label={`View ${member.name}`}
+                  className="relative shrink-0 cursor-pointer focus:outline-none"
+                >
+                  <span
+                    className={`block relative w-6 h-6 rounded-full overflow-hidden border-2 transition-all duration-300 ${
+                      isSelected
+                        ? "border-[#c29438] scale-110 shadow-[0_6px_14px_-3px_rgba(194,148,56,0.55)] opacity-100"
+                        : "border-white opacity-75"
+                    }`}
+                  >
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      className="object-cover object-top"
+                    />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Bottom Bio Card (Below Image, Zero Overlap) */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`mob-bio-${active.name}`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl bg-[#fbfaf6]/85 backdrop-blur-md border border-[#e6dfd3] p-4 shadow-[0_10px_28px_-12px_rgba(36,24,15,0.14)] space-y-1"
+          >
+            <p className="text-[15px] font-extrabold text-[#181410]">
+              {active.name}
+            </p>
+            <p className="text-xs font-bold text-[#c29438]">{active.role}</p>
+            <p className="text-xs leading-relaxed font-medium text-[#181410]/85 pt-0.5">
+              {active.bio}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* ── DESKTOP / TABLET (md+): Original Interactive Studio Spotlight ── */}
+      <div className="hidden md:block relative w-full h-full">
       {/* Centered Full-Height Uncropped Portrait (100% Visible, Zero Cropping) */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -129,6 +214,7 @@ export default function AboutTeamSection() {
             })}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
