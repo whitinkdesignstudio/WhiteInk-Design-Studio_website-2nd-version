@@ -12,6 +12,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
+import { withBasePath } from "@/lib/base-path";
 
 interface PortfolioWorkItem {
   title: string;
@@ -240,7 +241,7 @@ export default function LogoPortfolioShowcase({
         depthWrite: false,
       });
 
-      loader.load(item.image, (tex) => {
+      loader.load(withBasePath(item.image), (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.minFilter = THREE.LinearFilter;
         tex.magFilter = THREE.LinearFilter;

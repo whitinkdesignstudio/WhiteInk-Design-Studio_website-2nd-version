@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { CASE_STUDIES, CaseStudyDetail } from "@/data/work";
+import { withBasePath } from "@/lib/base-path";
 
 interface WorkCategory {
   id: string;
@@ -226,7 +227,7 @@ void main(){
         cover: new THREE.Vector2(1, 1),
         ready: 0,
       };
-      const loaded = loader.load(proj.image, (t) => {
+      const loaded = loader.load(withBasePath(proj.image), (t) => {
         t.colorSpace = THREE.NoColorSpace;
         t.minFilter = THREE.LinearFilter;
         t.magFilter = THREE.LinearFilter;
