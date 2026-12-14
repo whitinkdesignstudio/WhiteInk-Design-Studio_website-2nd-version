@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Image";
 import { motion, useInView } from "framer-motion";
 import { STATS_STRIP } from "@/data/home";
 

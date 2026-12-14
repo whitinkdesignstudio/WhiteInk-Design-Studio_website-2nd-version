@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const STRIP_COUNT = 6;

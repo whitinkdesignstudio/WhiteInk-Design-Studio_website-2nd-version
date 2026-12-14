@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_META } from "@/data/home";
 import ScrollToTop from "@/components/ScrollToTop";
+import { withBasePath } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: SITE_META.title,
   description: SITE_META.description,
   icons: {
-    icon: "/assets/white-ink-logo.webp",
+    icon: withBasePath("/assets/white-ink-logo.webp"),
   },
   openGraph: {
     title: SITE_META.title,

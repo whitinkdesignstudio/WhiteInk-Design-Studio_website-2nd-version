@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle, Star } from "lucide-react";

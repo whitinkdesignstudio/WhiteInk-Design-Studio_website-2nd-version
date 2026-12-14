@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Image";
 import { motion, AnimatePresence } from "framer-motion";
 import { TEAM_MEMBERS } from "@/data/about";
 

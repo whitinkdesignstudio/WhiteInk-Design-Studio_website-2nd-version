@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/Image";
 import { SITE_META } from "@/data/home";
 
 export default function Footer() {
