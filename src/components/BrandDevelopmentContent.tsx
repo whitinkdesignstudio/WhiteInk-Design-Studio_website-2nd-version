@@ -47,7 +47,7 @@ import {
 const PAIN_DUMMY_IMAGES = [
   "/assets/wellscience.webp",
   "/assets/pushpam.webp",
-  "/assets/hero-3d-mockup.png",
+  "/assets/hero-3d-mockup.webp",
   "/assets/felke.webp",
 ];
 
@@ -64,7 +64,7 @@ const INCLUDED_PREVIEWS = [
   { image: "/assets/felke.webp", label: "Positioning & Strategy" },
   { image: "/assets/wand.webp", label: "Voice & Messaging" },
   { image: "/assets/pmaurajewels.webp", label: "Visual Identity" },
-  { image: "/assets/hero-3d-mockup.png", label: "Brand Guidelines" },
+  { image: "/assets/hero-3d-mockup.webp", label: "Brand Guidelines" },
 ];
 
 const STAGE_IMAGES = ["/assets/pushpam.webp", "/assets/wellscience.webp"];
@@ -787,7 +787,7 @@ export default function BrandDevelopmentContent() {
 
               <div className="relative z-10 w-[260px] sm:w-[325px] h-[330px] sm:h-[390px]">
                 <Image
-                  src="/assets/Team-Photos/ChatGPT Image Aug 6, 2026, 09_32_54 AM (7).png"
+                  src="/assets/Team-Photos/seo-aeo-strategist.webp"
                   alt="White Ink Brand Development Lead"
                   fill
                   className="object-contain object-bottom"

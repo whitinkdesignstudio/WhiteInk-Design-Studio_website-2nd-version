@@ -57,7 +57,7 @@ const INCLUDED_ICONS = [
 ];
 
 const PAIN_DUMMY_IMAGES = [
-  "/assets/hero-3d-mockup.png",
+  "/assets/hero-3d-mockup.webp",
   "/assets/wellscience.webp",
   "/assets/pushpam.webp",
   "/assets/wand.webp",
@@ -242,7 +242,7 @@ const INCLUDED_PREVIEWS = [
   { image: "/assets/pushpam.webp", label: "Brand Name Finding" },
   { image: "/assets/wellscience.webp", label: "Tagline & Positioning" },
   { image: "/assets/wand.webp", label: "Wordmark & Monogram" },
-  { image: "/assets/hero-3d-mockup.png", label: "Hand-Drawn Sketches" },
+  { image: "/assets/hero-3d-mockup.webp", label: "Hand-Drawn Sketches" },
   { image: "/assets/felke.webp", label: "Vector & Mockups" },
   { image: "/assets/pmaurajewels.webp", label: "Typography System" },
   { image: "/assets/guttoogood.webp", label: "Colour Architecture" },
@@ -826,7 +826,7 @@ export default function LogoDesignContent() {
               {/* Center Transparent Portrait */}
               <div className="relative z-10 w-[260px] sm:w-[325px] h-[330px] sm:h-[390px]">
                 <Image
-                  src="/assets/Team-Photos/ChatGPT Image Aug 6, 2026, 09_32_54 AM (7).png"
+                  src="/assets/Team-Photos/seo-aeo-strategist.webp"
                   alt="White Ink Brand & Logo Design Lead"
                   fill
                   className="object-contain object-bottom"

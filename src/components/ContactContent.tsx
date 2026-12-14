@@ -292,7 +292,7 @@ export default function ContactContent() {
               className="lg:col-span-5 relative min-h-[380px] rounded-3xl overflow-hidden bg-[#181410] border border-[#e6dfd3] shadow-[0_24px_60px_-20px_rgba(36,24,15,0.18)]"
             >
               <Image
-                src="/assets/hero-3d-mockup.png"
+                src="/assets/hero-3d-mockup.webp"
                 alt="White Ink Design Studio Ahmedabad & London"
                 fill
                 className="object-cover"

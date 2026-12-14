@@ -6,10 +6,10 @@ import { motion, useInView } from "framer-motion";
 import { STATS_STRIP } from "@/data/home";
 
 const IMPACT_ARTWORKS = [
-  "/assets/impact/client-satisfaction.jpg",
-  "/assets/impact/websites-delivered.jpg",
-  "/assets/impact/industries-served.jpg",
-  "/assets/impact/platforms-expertise.jpg",
+  "/assets/impact/client-satisfaction.webp",
+  "/assets/impact/websites-delivered.webp",
+  "/assets/impact/industries-served.webp",
+  "/assets/impact/platforms-expertise.webp",
 ];
 
 const IMPACT_DESCRIPTIONS = [

@@ -119,7 +119,7 @@ const PORTFOLIO_ITEMS: PortfolioWorkItem[] = [
     year: "2026",
     description:
       "Full grid rules, colour specs, typography pairings, and real-world brand mockups.",
-    image: "/assets/hero-3d-mockup.png",
+    image: "/assets/hero-3d-mockup.webp",
     href: "/work",
   },
   {
