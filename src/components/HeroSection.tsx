@@ -113,7 +113,7 @@ function CyclingWord() {
 
   return (
     <span className="inline-flex items-center justify-center">
-      <span className="relative inline-block px-3.5 py-0.5 rounded-xl bg-[#24180f] text-[#fbfaf6]">
+      <span className="relative inline-block px-2.5 sm:px-3 py-0.5 rounded-lg sm:rounded-xl bg-[#24180f] text-[#fbfaf6]">
         {visibleText}
       </span>
       <span
@@ -265,7 +265,7 @@ export default function HeroSection() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl mx-auto"
         >
-          <h1 className="text-[clamp(26px,3.6vw,48px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#181410]">
+          <h1 className="text-[clamp(22px,2.7vw,36px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#181410]">
             <span className="block">WE CREATE</span>
             <span className="block mt-0.5">
               SCROLL-STOPPING <CyclingWord />
