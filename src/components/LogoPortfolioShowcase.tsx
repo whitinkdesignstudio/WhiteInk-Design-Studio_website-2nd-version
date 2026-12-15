@@ -517,9 +517,6 @@ export default function LogoPortfolioShowcase({
       {/* ── MOBILE (< md): Normal Static Portfolio Grid (No 3D/Scroll Animation) ── */}
       <div className="md:hidden px-5 py-14 space-y-7">
         <div className="text-center space-y-2">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#c29438]">
-            Recent work
-          </span>
           <h2 className="text-[28px] font-extrabold text-[#181410] leading-[1.1] tracking-[-0.025em]">
             {heading}
           </h2>
@@ -580,9 +577,6 @@ export default function LogoPortfolioShowcase({
           style={{ scale: headingScale, opacity: headingOpacity }}
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-5 z-20 will-change-transform"
         >
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#c29438] mb-3">
-            Recent work
-          </span>
           <h2 className="text-[clamp(34px,5.2vw,68px)] font-extrabold text-[#181410] leading-[1.06] tracking-[-0.03em] max-w-3xl">
             {heading}
           </h2>
@@ -598,11 +592,11 @@ export default function LogoPortfolioShowcase({
             scrollPhase === "sphere" ? "pointer-events-auto" : "pointer-events-none"
           }`}
         >
-          <span className="pointer-events-none hidden md:block absolute left-8 top-1/2 -translate-y-1/2 text-xs font-bold tracking-wider uppercase text-[#5e5245]/75">
-            White Ink
+          <span className="pointer-events-none hidden md:block absolute left-8 top-1/2 -translate-y-1/2 text-sm sm:text-base font-bold tracking-wide text-[#5e5245]/80">
+            white ink
           </span>
-          <span className="pointer-events-none hidden md:block absolute right-8 top-1/2 -translate-y-1/2 text-xs font-bold tracking-wider uppercase text-[#5e5245]/75">
-            Brand &amp; Identity
+          <span className="pointer-events-none hidden md:block absolute right-8 top-1/2 -translate-y-1/2 text-sm sm:text-base font-bold tracking-wide text-[#5e5245]/80">
+            brand &amp; identity
           </span>
 
           <canvas
@@ -625,8 +619,8 @@ export default function LogoPortfolioShowcase({
                   </span>
                 </div>
               ) : (
-                <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#5e5245]/70">
-                  Drag to spin • Click any card to inspect • Keep scrolling to distribute
+                <span className="text-xs sm:text-sm font-semibold tracking-wide text-[#5e5245]/75">
+                  drag to spin • click any card to inspect • keep scrolling to distribute
                 </span>
               )}
             </div>

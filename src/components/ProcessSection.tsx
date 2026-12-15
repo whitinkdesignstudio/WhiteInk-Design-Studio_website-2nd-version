@@ -19,17 +19,17 @@ export default function ProcessSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
-  // Animation timeline (in seconds)
-  const headingDuration = 0.45;
-  const sprintBaseDelay = 0.45;
-  const sprintStepDelay = 0.25;
-  const sprintDuration = 0.35;
+  // Animation timeline (in seconds — fast & snappy)
+  const headingDuration = 0.25;
+  const sprintBaseDelay = 0.14;
+  const sprintStepDelay = 0.1;
+  const sprintDuration = 0.2;
   const allSprintsDone =
-    sprintBaseDelay + (PROCESS_STEPS.length - 1) * sprintStepDelay + sprintDuration; // ~1.80s
+    sprintBaseDelay + (PROCESS_STEPS.length - 1) * sprintStepDelay + sprintDuration; // ~0.74s
 
-  const lineBaseDelay = allSprintsDone + 0.08; // ~1.88s
-  const lineStepDelay = 0.42;
-  const lineDuration = 0.34;
+  const lineBaseDelay = allSprintsDone + 0.04; // ~0.78s
+  const lineStepDelay = 0.18;
+  const lineDuration = 0.18;
 
   return (
     <section
@@ -38,23 +38,18 @@ export default function ProcessSection() {
       className="relative py-16 sm:py-24 bg-[#fbfaf6] text-[#181410] border-b border-[#e6dfd3] overflow-hidden"
     >
       <div className="max-w-[1380px] mx-auto px-5 sm:px-9">
-        {/* 1. Header with Fade-In Animation */}
+        {/* 1. Header with Fade-In Animation (Heading Left, Subheading Right on 1 Line) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           transition={{ duration: headingDuration, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-xl space-y-3 mb-10 lg:mb-4"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-10 lg:mb-6"
         >
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c29438]">
-            <span className="w-2 h-2 rounded-full bg-[#c29438] shadow-[0_0_8px_rgba(194,148,56,0.7)]" />
-            Our Process
-          </div>
-
           <h2 className="text-[clamp(28px,3.6vw,44px)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#181410]">
             How we work with every client
           </h2>
 
-          <p className="text-sm sm:text-base text-[#5e5245] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5e5245] leading-relaxed lg:text-right lg:max-w-md shrink-0">
             One team from the first call to launch day. Clear steps, zero surprises.
           </p>
         </motion.div>

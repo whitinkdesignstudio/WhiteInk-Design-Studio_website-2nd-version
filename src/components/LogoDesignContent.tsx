@@ -63,13 +63,6 @@ const PAIN_DUMMY_IMAGES = [
   "/assets/wand.webp",
 ];
 
-const PAIN_EDITORIAL_TAGS = [
-  "01 / DATED IDENTITY",
-  "02 / SCALABILITY",
-  "03 / NAMING & VOICE",
-  "04 / GENERIC CONCEPTS",
-];
-
 function EditorialPainBlock({
   pain,
   idx,
@@ -110,27 +103,8 @@ function EditorialPainBlock({
       ref={blockRef}
       className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-10 sm:py-14 border-t border-[#e6dfd3] first:border-t-0"
     >
-      {/* Subtle Vertical Rotated Label on Left Edge (Desktop) */}
-      <motion.span
-        style={{ y: railY }}
-        aria-hidden="true"
-        className="hidden xl:block absolute -left-8 top-1/2 -translate-y-1/2 [writing-mode:vertical-rl] rotate-180 text-[10px] font-bold tracking-[0.26em] uppercase text-[#5e5245]/60 select-none"
-      >
-        {PAIN_EDITORIAL_TAGS[idx % PAIN_EDITORIAL_TAGS.length]}
-      </motion.span>
-
       {/* Left Column: Editorial Typography + Staggered Reveal */}
       <div className="lg:col-span-6 space-y-5">
-        <motion.p
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-xs font-bold uppercase tracking-[0.22em] text-[#c29438]"
-        >
-          {PAIN_EDITORIAL_TAGS[idx % PAIN_EDITORIAL_TAGS.length]}
-        </motion.p>
-
         <motion.h3
           initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -980,9 +954,6 @@ export default function LogoDesignContent() {
         <div className="max-w-[1260px] mx-auto px-5 sm:px-9 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c29438]">
-                What&apos;s included
-              </span>
               <h2 className="text-[clamp(28px,3.6vw,42px)] font-extrabold text-[#181410]">
                 Logo &amp; Brand Identity Services We Offer
               </h2>
@@ -1121,9 +1092,6 @@ export default function LogoDesignContent() {
       <section className="py-16 sm:py-22 bg-[#fdfaf3] border-b border-[#e6dfd3] overflow-hidden">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-9 space-y-8">
           <div className="space-y-2 max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c29438]">
-              Three Creative Routes
-            </span>
             <h2 className="text-[clamp(28px,3.6vw,42px)] font-extrabold text-[#181410] leading-tight">
               Pick your route: Astrology-based, Reference redesign, or Your vision
             </h2>
@@ -1151,18 +1119,6 @@ export default function LogoDesignContent() {
           {/* Header: Single-Line Heading First */}
           <div className="mb-12 sm:mb-14 flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-4">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#e6dfd3] px-3.5 py-1 text-xs font-bold text-[#5e5245]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c29438]" />
-                  Packages
-                </span>
-              </motion.div>
-
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -1301,10 +1257,6 @@ export default function LogoDesignContent() {
         <div className="max-w-[1260px] mx-auto px-5 sm:px-9">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#e6dfd3] text-xs font-bold text-[#5e5245]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c29438]" />
-                Free 20-minute logo consultation
-              </span>
               <h2 className="text-[clamp(30px,4vw,46px)] font-extrabold text-[#181410] leading-tight">
                 Let&apos;s ink it!
               </h2>
@@ -1458,9 +1410,6 @@ export default function LogoDesignContent() {
       <section className="py-14 sm:py-18 bg-white">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-9 space-y-8">
           <div className="space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c29438]">
-              Related services
-            </span>
             <h2 className="text-[clamp(24px,3.2vw,34px)] font-extrabold text-[#181410]">
               You may also need
             </h2>

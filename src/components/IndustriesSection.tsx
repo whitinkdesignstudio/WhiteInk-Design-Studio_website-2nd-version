@@ -223,12 +223,12 @@ export default function IndustriesSection() {
         />
 
         <div className="relative z-10 w-full max-w-[1240px] mx-auto px-5 sm:px-9">
-          {/* Centered Header & Subheading */}
-          <div className="text-center mb-6 sm:mb-8 space-y-2.5">
+          {/* Header (Heading Left, Subheading Right on 1 Line) */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-6 sm:mb-8">
             <h2 className="text-[clamp(28px,3.6vw,44px)] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#181410]">
               Industries we know well
             </h2>
-            <p className="text-xs sm:text-sm font-medium text-[#5e5245] max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm font-medium text-[#5e5245] lg:text-right lg:max-w-md shrink-0">
               Deep category experience across D2C, healthcare &amp; ayurveda, clinics, FMCG, real estate, and education.
             </p>
           </div>

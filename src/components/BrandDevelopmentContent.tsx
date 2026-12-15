@@ -1064,18 +1064,6 @@ export default function BrandDevelopmentContent() {
         <div className="mx-auto max-w-[1260px] px-5 sm:px-9">
           <div className="mb-12 sm:mb-14 flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-4">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#e6dfd3] px-3.5 py-1 text-xs font-bold text-[#5e5245]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c29438]" />
-                  Packages
-                </span>
-              </motion.div>
-
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -1368,9 +1356,6 @@ export default function BrandDevelopmentContent() {
       <section className="py-14 sm:py-18 bg-white">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-9 space-y-8">
           <div className="space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c29438]">
-              Related services
-            </span>
             <h2 className="text-[clamp(24px,3.2vw,34px)] font-extrabold text-[#181410]">
               You may also need
             </h2>
