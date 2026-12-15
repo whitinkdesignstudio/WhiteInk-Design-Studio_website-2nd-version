@@ -6,75 +6,7 @@ import * as THREE from "three";
 import { CASE_STUDIES, CaseStudyDetail } from "@/data/work";
 import { withBasePath } from "@/lib/base-path";
 
-interface WorkCategory {
-  id: string;
-  label: string;
-  line1: string;
-  line2: string;
-  projects: CaseStudyDetail[];
-}
-
-const bySlug = (slug: string) =>
-  CASE_STUDIES.find((c) => c.slug === slug) || CASE_STUDIES[0];
-
-const WORK_CATEGORIES: WorkCategory[] = [
-  {
-    id: "branding",
-    label: "Branding",
-    line1: "OUR WORK IN",
-    line2: "BRANDING",
-    projects: [
-      bySlug("felke-remedies"),
-      bySlug("wand-fragrance"),
-      bySlug("house-of-pushpam"),
-      bySlug("pm-aura-jewels"),
-      bySlug("wellscience"),
-      bySlug("gut-too-good"),
-    ],
-  },
-  {
-    id: "websites",
-    label: "Websites",
-    line1: "OUR WORK IN",
-    line2: "WEBSITES",
-    projects: [
-      bySlug("wellscience"),
-      bySlug("devikrupa-kidswear"),
-      bySlug("sealwell-packaging"),
-      bySlug("vioniq"),
-      bySlug("dr-harshil-shah"),
-      bySlug("house-of-pushpam"),
-    ],
-  },
-  {
-    id: "packaging",
-    label: "Packaging",
-    line1: "OUR WORK IN",
-    line2: "PACKAGING",
-    projects: [
-      bySlug("gut-too-good"),
-      bySlug("wand-fragrance"),
-      bySlug("felke-remedies"),
-      bySlug("sealwell-packaging"),
-      bySlug("wellscience"),
-      bySlug("pm-aura-jewels"),
-    ],
-  },
-  {
-    id: "production",
-    label: "Production",
-    line1: "OUR WORK IN",
-    line2: "PRODUCTION",
-    projects: [
-      bySlug("pm-aura-jewels"),
-      bySlug("dr-harshil-shah"),
-      bySlug("vioniq"),
-      bySlug("devikrupa-kidswear"),
-      bySlug("house-of-pushpam"),
-      bySlug("gut-too-good"),
-    ],
-  },
-];
+// All projects from CASE_STUDIES are shown in the ribbon -> grid showcase
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -114,18 +46,7 @@ export default function VanteRibbonHero() {
   const ruleRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLDivElement | null>(null);
 
-  const [activeCatIdx, setActiveCatIdx] = useState(-1);
-
-  const jumpToCategory = (idx: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const INTRO_END = 0.065;
-    const catSpan = (1 - INTRO_END) / WORK_CATEGORIES.length;
-    // Jump right to the settled grid moment of that category
-    const targetP = INTRO_END + (idx + 0.68) * catSpan;
-    const scrollMax = Math.max(1, track.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: targetP * scrollMax, behavior: "smooth" });
-  };
+  const [isGridReady, setIsGridReady] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -245,50 +166,43 @@ void main(){
       texCache.set(proj.slug, entry);
     });
 
-    // 6 reusable card meshes for the active category
-    const cards: CardMeshItem[] = Array.from({ length: 6 }, (_, i) => {
-      const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
-      const mat = new THREE.ShaderMaterial({
-        vertexShader: vs,
-        fragmentShader: fs,
-        transparent: true,
-        side: THREE.DoubleSide,
-        uniforms: {
-          map: { value: new THREE.Texture() },
-          cover: { value: new THREE.Vector2(1, 1) },
-          aspect: { value: CARD_W / CARD_H },
-          ready: { value: 0 },
-          radius: { value: 0.022 },
-        },
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.frustumCulled = false;
-      mesh.visible = false;
-      scene.add(mesh);
+    // Card meshes for all projects in CASE_STUDIES
+    const cards: CardMeshItem[] = Array.from(
+      { length: CASE_STUDIES.length },
+      (_, i) => {
+        const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: vs,
+          fragmentShader: fs,
+          transparent: true,
+          side: THREE.DoubleSide,
+          uniforms: {
+            map: { value: new THREE.Texture() },
+            cover: { value: new THREE.Vector2(1, 1) },
+            aspect: { value: CARD_W / CARD_H },
+            ready: { value: 0 },
+            radius: { value: 0.022 },
+          },
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.frustumCulled = false;
+        mesh.visible = false;
+        scene.add(mesh);
 
-      return {
-        i,
-        geo,
-        mat,
-        mesh,
-        project: WORK_CATEGORIES[0].projects[i],
-        rect: null,
-      };
-    });
-
-    let currentCatApplied = -1;
-    function applyCategoryTextures(catIdx: number) {
-      const cat = WORK_CATEGORIES[catIdx];
-      if (!cat) return;
-      if (currentCatApplied !== catIdx) {
-        currentCatApplied = catIdx;
-        setActiveCatIdx(catIdx);
-        if (l1SpanRef.current) l1SpanRef.current.textContent = cat.line1;
-        if (l2SpanRef.current) l2SpanRef.current.textContent = cat.line2;
+        return {
+          i,
+          geo,
+          mat,
+          mesh,
+          project: CASE_STUDIES[i],
+          rect: null,
+        };
       }
-      // Always sync latest loaded texture state
+    );
+
+    function syncCardTextures() {
       cards.forEach((c, i) => {
-        const proj = cat.projects[i] || CASE_STUDIES[i];
+        const proj = CASE_STUDIES[i];
         c.project = proj;
         const cached = texCache.get(proj.slug);
         if (cached) {
@@ -305,7 +219,7 @@ void main(){
     let H = 1;
     let asp = 1;
     let cols = 3;
-    let rows = 2;
+    let rows = Math.ceil(CASE_STUDIES.length / 3);
     let tanH = 0.3153;
 
     function resize() {
@@ -322,26 +236,29 @@ void main(){
       camera.updateProjectionMatrix();
       tanH = Math.tan((camera.fov * Math.PI) / 360);
       cols = asp < 0.9 ? 2 : 3;
-      rows = asp < 0.9 ? 3 : 2;
+      rows = Math.ceil(CASE_STUDIES.length / cols);
     }
 
     window.addEventListener("resize", resize);
     resize();
     buildPath();
 
-    function grid(i: number) {
+    function grid(i: number, gridScrollY = 0) {
       const vh = 2 * GZ * tanH;
       const vw = vh * asp;
       const gw = vw * (cols === 3 ? 0.74 : 0.88);
       const gap = gw * 0.017;
       const cw = (gw - gap * (cols - 1)) / cols;
       const ch = cw / (CARD_W / CARD_H);
-      const gh = ch * rows + gap * 1.6 * (rows - 1);
+      const rowStep = ch + gap * 1.6;
+      const twoRowH = ch * 2 + gap * 1.6;
+      const maxScroll = Math.max(0, (rows - 2) * rowStep);
+
       const c = i % cols;
       const r = Math.floor(i / cols);
       return {
         x: -gw / 2 + cw / 2 + c * (cw + gap),
-        y: gh / 2 - ch / 2 - r * (ch + gap * 1.6),
+        y: twoRowH / 2 - ch / 2 - r * rowStep + gridScrollY * maxScroll,
         w: cw,
         h: ch,
         vw,
@@ -386,14 +303,18 @@ void main(){
       pos.needsUpdate = true;
     }
 
-    function poseGrid(c: CardMeshItem, q: number) {
-      const g = grid(c.i);
+    function poseGrid(c: CardMeshItem, q: number, gridScrollY = 0) {
+      const g = grid(c.i, gridScrollY);
       const pos = c.geo.attributes.position as THREE.BufferAttribute;
       const dx = (g.c - (cols - 1) / 2) * 1.2;
       const dy = g.r < rows / 2 ? 1 : -1;
       const ox = dx * g.vw * 0.62 * (1 - q);
-      const oy = dy * g.vh * (g.c === 1 ? 0.95 : 0.34) * (1 - q);
-      const tilt = (1 - q) * 0.22 * (g.c - 1 || 0.5) * dy;
+      const oy =
+        dy *
+        g.vh *
+        (Math.abs(g.c - (cols - 1) / 2) < 0.6 ? 0.95 : 0.34) *
+        (1 - q);
+      const tilt = (1 - q) * 0.22 * (g.c - (cols - 1) / 2 || 0.5) * dy;
       const cs = Math.cos(tilt);
       const sn = Math.sin(tilt);
 
@@ -414,10 +335,9 @@ void main(){
       c.rect = g;
     }
 
-    const INTRO_END = 0.065;
-    const CAT_COUNT = WORK_CATEGORIES.length;
-    const CAT_SPAN = (1 - INTRO_END) / CAT_COUNT;
+    const INTRO_END = 0.12;
     let gridInteractive = false;
+    let lastGridReady = false;
 
     function renderFrame() {
       const pp = p;
@@ -433,9 +353,9 @@ void main(){
       }
 
       if (pp < INTRO_END * 0.85) {
-        if (currentCatApplied !== -1) {
-          currentCatApplied = -1;
-          setActiveCatIdx(-1);
+        if (lastGridReady) {
+          lastGridReady = false;
+          setIsGridReady(false);
         }
         if (l1Ref.current) l1Ref.current.style.opacity = "0";
         if (l2Ref.current) l2Ref.current.style.opacity = "0";
@@ -449,17 +369,15 @@ void main(){
         return;
       }
 
-      // 2. Active Category Local Progress cp in [0, 1]
-      const rawIdx = Math.floor((pp - INTRO_END) / CAT_SPAN);
-      const catIdx = Math.min(CAT_COUNT - 1, Math.max(0, rawIdx));
-      const cp = clamp((pp - (INTRO_END + catIdx * CAT_SPAN)) / CAT_SPAN);
+      // 2. Single Ribbon -> Grid Showcase Progress cp in [0, 1]
+      const cp = clamp((pp - INTRO_END) / (1 - INTRO_END));
 
-      applyCategoryTextures(catIdx);
+      syncCardTextures();
 
-      // Headline opposite slide across screen for this category
-      const hlRun = mix(-62, 72, span(cp, 0, 0.56));
+      // Headline opposite slide across screen once
+      const hlRun = mix(-62, 72, span(cp, 0, 0.48));
       const hlOpacity =
-        span(cp, 0, 0.08) * (1 - span(cp, 0.48, 0.58));
+        span(cp, 0, 0.07) * (1 - span(cp, 0.4, 0.5));
 
       if (l1Ref.current) {
         l1Ref.current.style.opacity = String(hlOpacity);
@@ -470,23 +388,25 @@ void main(){
         l2Ref.current.style.transform = `translate3d(${-hlRun}vw, 0, 0)`;
       }
 
-      // Grid divider rule draws in, then reverses out before next category
-      const isLast = catIdx === CAT_COUNT - 1;
-      const ruleIn = ease(span(cp, 0.58, 0.72));
-      const ruleOut = isLast ? 1 : 1 - ease(span(cp, 0.82, 0.94));
+      // Grid divider rule draws in for initial 3x2 landing, then fades out as grid scrolls
+      const ruleIn = ease(span(cp, 0.48, 0.6));
+      const ruleOut = 1 - ease(span(cp, 0.64, 0.7));
       if (ruleRef.current) {
         ruleRef.current.style.transform = `scaleX(${ruleIn * ruleOut})`;
       }
 
-      // Ribbon -> Grid -> Reverse Exit
-      const RIB_A = 0.06;
-      const RIB_B = 0.56;
+      // Ribbon -> Settled 3-column Grid -> Vertical scroll through all rows
+      const RIB_A = 0.05;
+      const RIB_B = 0.48;
       const pr = span(cp, RIB_A, RIB_B);
       const head = mix(0, PATH_L + cards.length * STEP, pr);
+      const gridScrollY = ease(span(cp, 0.64, 0.98));
 
-      // Reverse exit multiplier at end of category (0.82 -> 0.98)
-      const reverseOut = isLast ? 1 : 1 - ease(span(cp, 0.82, 0.97));
-      gridInteractive = cp > 0.66 && (isLast || cp < 0.84);
+      gridInteractive = cp > 0.56;
+      if (lastGridReady !== gridInteractive) {
+        lastGridReady = gridInteractive;
+        setIsGridReady(gridInteractive);
+      }
 
       for (const c of cards) {
         const s = head - c.i * STEP;
@@ -502,10 +422,9 @@ void main(){
             RIB_B,
             (end + c.i * STEP) / (PATH_L + cards.length * STEP)
           );
-          const qIn = out(span(cp, st, st + 0.14));
-          const q = qIn * reverseOut;
+          const q = out(span(cp, st, st + 0.14));
           c.mesh.visible = q > 0.005;
-          if (c.mesh.visible) poseGrid(c, q);
+          if (c.mesh.visible) poseGrid(c, q, gridScrollY);
           else c.rect = null;
         } else {
           c.mesh.visible = false;
@@ -588,7 +507,7 @@ void main(){
     <div
       id="whiteink-work-track"
       ref={trackRef}
-      className="relative h-[1600vh] bg-[#fbfaf6]"
+      className="relative h-[450vh] bg-[#fbfaf6]"
     >
       <section
         ref={stageRef}
@@ -626,7 +545,7 @@ void main(){
           className="absolute left-0 right-0 top-[calc(50%+0.03em)] font-extrabold text-[clamp(38px,6.2vw,116px)] leading-none tracking-[-0.045em] whitespace-nowrap text-center will-change-transform text-[#c29438] pointer-events-none"
         >
           <span ref={l2SpanRef} className="inline-block ml-[14vw]">
-            BRANDING
+            PORTFOLIO
           </span>
         </div>
 
@@ -642,33 +561,17 @@ void main(){
           className="absolute inset-0 w-full h-full block pointer-events-none z-10"
         />
 
-        {/* Bottom Category Switcher Bar */}
-        <div className="absolute left-4 right-4 sm:left-8 sm:right-8 bottom-6 flex flex-wrap items-center justify-between gap-4 z-20 pointer-events-auto">
-          <div className="flex flex-wrap items-center gap-2">
-            {WORK_CATEGORIES.map((cat, idx) => {
-              const active = activeCatIdx === idx;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => jumpToCategory(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#24180f] text-[#c29438] border-[#24180f] shadow-sm"
-                      : "bg-white/85 text-[#5e5245] border-[#e6dfd3] hover:border-[#c29438] hover:text-[#181410]"
-                  }`}
-                >
-                  0{idx + 1} {cat.label}
-                </button>
-              );
-            })}
+        {/* Bottom Status Bar */}
+        <div className="absolute left-4 right-4 sm:left-8 sm:right-8 bottom-6 flex flex-wrap items-center justify-between gap-4 z-20 pointer-events-none">
+          <div className="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border bg-[#24180f] text-[#c29438] border-[#24180f] shadow-sm">
+            All Projects ({CASE_STUDIES.length})
           </div>
 
           <div className="hidden sm:flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#24180f]">
             <span>
-              {activeCatIdx >= 0
+              {isGridReady
                 ? "Click any card for case study"
-                : "Scroll to explore categories ↓"}
+                : "Scroll to explore ↓"}
             </span>
             <span className="w-[22px] h-px bg-[#c29438]" />
           </div>

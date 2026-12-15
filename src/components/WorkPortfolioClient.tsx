@@ -8,7 +8,7 @@ import VanteRibbonHero from "@/components/VanteRibbonHero";
 export default function WorkPortfolioClient() {
   return (
     <>
-      {/* Full Scroll-Driven 3D Category Ribbon Experience */}
+      {/* Single Scroll-Driven 3D Ribbon Showcase -> Settles into All Projects Grid */}
       <VanteRibbonHero />
 
       {/* Final CTA Banner */}
